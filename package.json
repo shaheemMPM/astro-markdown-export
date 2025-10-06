@@ -1,0 +1,49 @@
+{
+	"name": "astro-markdown-export",
+	"version": "0.1.0",
+	"description": "Astro integration to export markdown files from your content collections",
+	"type": "module",
+	"exports": {
+		".": "./dist/index.js"
+	},
+	"main": "./dist/index.js",
+	"types": "./dist/index.d.ts",
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsc",
+		"dev": "tsc --watch",
+		"lint": "eslint src",
+		"prepublishOnly": "npm run build",
+		"test": "echo \"No tests yet\""
+	},
+	"keywords": [
+		"astro-integration",
+		"astro-component",
+		"markdown",
+		"export",
+		"content"
+	],
+	"author": "Mohamed Shaheem P <shaheem.mpm@gmail.com>",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/shaheemMPM/astro-markdown-export"
+	},
+	"bugs": {
+		"url": "https://github.com/shaheemMPM/astro-markdown-export/issues"
+	},
+	"homepage": "https://github.com/shaheemMPM/astro-markdown-export#readme",
+	"engines": {
+		"node": ">=18.0.0"
+	},
+	"peerDependencies": {
+		"astro": "^5.14.1"
+	},
+	"devDependencies": {
+		"@types/node": "^24.7.0",
+		"astro": "^5.14.1",
+		"typescript": "^5.9.3"
+	}
+}
