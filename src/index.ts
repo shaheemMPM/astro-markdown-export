@@ -34,6 +34,12 @@ export interface MarkdownExportOptions {
    * @default 'posts'
    */
   outputDir?: string;
+
+  /**
+   * Whether to normalize all outputs to .md extension (including .mdx files)
+   * @default true
+   */
+  normalizeExtension?: boolean;
 }
 
 /**
@@ -57,6 +63,7 @@ const markdownExport = (
           siteUrl: siteUrlOption,
           includeSourceUrls = true,
           additionalFrontmatter = {},
+          normalizeExtension = true,
         } = options;
 
         // Get content from source files
@@ -64,7 +71,7 @@ const markdownExport = (
         const contentFiles = fs.readdirSync(contentDir);
 
         console.log(
-          `\n[markdown-export] Generating .md files for ${contentFiles.length} blog posts...`
+          `\n[markdown-export] Generating markdown files for ${contentFiles.length} items...`
         );
 
         // Get the site URL from options, environment, or Astro config
@@ -74,12 +81,16 @@ const markdownExport = (
         // Process each content file
         for (const contentFile of contentFiles) {
           try {
-            // Skip non-markdown files
-            if (!contentFile.endsWith(".md")) continue;
+            // Skip non-markdown/mdx files
+            const sourceExt = path.extname(contentFile);
+            if (sourceExt !== ".md" && sourceExt !== ".mdx") continue;
+
+            // Determine output extension
+            const outputExt = normalizeExtension ? ".md" : sourceExt;
 
             // Get the slug from the filename
             const fileSlug = path
-              .basename(contentFile, ".md")
+              .basename(contentFile, sourceExt)
               .toLowerCase()
               .replace(/[^a-z0-9]+/g, "-")
               .replace(/^-|-$/g, "");
@@ -112,7 +123,7 @@ const markdownExport = (
 
             // Add source_url to frontmatter if enabled
             if (includeSourceUrls) {
-              enhancedFrontmatter += `\nsource_url:\n  html: ${siteUrl}/posts/${fileSlug}\n  md: ${siteUrl}/posts/${fileSlug}.md`;
+              enhancedFrontmatter += `\nsource_url:\n  html: ${siteUrl}/posts/${fileSlug}\n  md: ${siteUrl}/posts/${fileSlug}${outputExt}`;
             }
 
             // Add any additional frontmatter fields
@@ -147,7 +158,7 @@ const markdownExport = (
             const outputPath = path.join(
               outputDir,
               outputDirOption,
-              `${fileSlug}.md`
+              `${fileSlug}${outputExt}`
             );
             fs.mkdirSync(path.dirname(outputPath), { recursive: true });
             fs.writeFileSync(outputPath, enhancedMarkdown);
@@ -161,7 +172,7 @@ const markdownExport = (
           }
         }
 
-        console.log(`[markdown-export] ✓ Completed generating .md files`);
+        console.log(`[markdown-export] ✓ Completed generating markdown files`);
       },
     },
   };

@@ -1,11 +1,12 @@
 # Astro Markdown Export
 
-An [Astro](https://astro.build) integration that generates static markdown files from your content collections during build. This is useful for:
+An [Astro](https://astro.build) integration that generates static markdown files from your content collections during build. Supports both `.md` and `.mdx` files. This is useful for:
 
 - Making your content AI-friendly by providing raw markdown
 - Enabling programmatic access to your content
 - Creating downloadable versions of your documentation
 - Improving content portability and integration with other tools
+- Exporting MDX content as plain markdown for wider compatibility
 
 ## Installation
 
@@ -38,6 +39,7 @@ export default defineConfig({
       contentDir: 'src/content/blog',
       outputDir: 'posts',
       includeSourceUrls: true,
+      normalizeExtension: true,
       additionalFrontmatter: {
         generator: 'Astro Markdown Export',
         version: '1.0.0'
@@ -55,16 +57,18 @@ export default defineConfig({
 | `contentDir` | `string` | `'src/content/blog'` | Content directory path relative to project root |
 | `outputDir` | `string` | `'posts'` | Output directory path for markdown files relative to build output |
 | `includeSourceUrls` | `boolean` | `true` | Whether to include source URLs in frontmatter |
+| `normalizeExtension` | `boolean` | `true` | Whether to normalize all outputs to `.md` extension (including `.mdx` files) |
 | `additionalFrontmatter` | `object` | `{}` | Custom fields to add to frontmatter |
 
 ## How It Works
 
 During the build process, this integration:
 
-1. Reads all markdown files from your content directory
+1. Reads all markdown (`.md`) and MDX (`.mdx`) files from your content directory
 2. Extracts and enhances the frontmatter
 3. Generates static markdown files in your build output
 4. Adds source URLs to the frontmatter (if enabled)
+5. Normalizes file extensions to `.md` by default (configurable)
 
 The generated markdown files will be available at `/{outputDir}/{slug}.md` in your built site.
 
@@ -100,6 +104,34 @@ source_url:
 
 # Original content here
 ```
+
+## MDX Support
+
+This integration fully supports MDX files (`.mdx`) alongside regular markdown files (`.md`).
+
+### Extension Normalization
+
+By default, all files are exported with a `.md` extension for consistency and wider compatibility:
+- `blog-post.md` → `blog-post.md`
+- `interactive-post.mdx` → `interactive-post.md`
+
+This means both `.md` and `.mdx` content will be accessible at `{slug}.md` paths.
+
+### Preserving Original Extensions
+
+If you prefer to keep the original file extensions (e.g., to distinguish MDX from markdown), set `normalizeExtension: false`:
+
+```typescript
+markdownExport({
+  normalizeExtension: false
+})
+```
+
+With this setting:
+- `blog-post.md` → `blog-post.md`
+- `interactive-post.mdx` → `interactive-post.mdx`
+
+**Note:** When exporting MDX files, JSX components and imports are preserved in the output. The exported content remains valid MDX but may not render correctly if consumed as plain markdown.
 
 ## Benefits for AI Tools
 

@@ -1,7 +1,7 @@
 {
 	"name": "astro-markdown-export",
-	"version": "0.1.0",
-	"description": "Astro integration to export markdown files from your content collections",
+	"version": "0.2.0",
+	"description": "Astro integration to export markdown and MDX files from your content collections",
 	"type": "module",
 	"exports": {
 		".": "./dist/index.js"
@@ -22,8 +22,10 @@
 		"astro-integration",
 		"astro-component",
 		"markdown",
+		"mdx",
 		"export",
-		"content"
+		"content",
+		"content-collections"
 	],
 	"author": "Mohamed Shaheem P <shaheem.mpm@gmail.com>",
 	"license": "MIT",
